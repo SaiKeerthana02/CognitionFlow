@@ -13,13 +13,6 @@ An AI-powered Business Exception Detection and Resolution system built with **Fa
 - **AI / RAG:** FAISS (`faiss-cpu`), Google Gemini API (`google-generativeai`), NumPy
 - **Frontend:** Streamlit, Pandas, Requests
 
-## Screenshots
-
-### Agent Assist Dashboard
-![CognitionFlow Dashboard](assets/dashboard.png)
-
-### Audit Trail Logs
-![Audit Trail](assets/audit_trail.png)
 
 ## Project Structure
 ```text

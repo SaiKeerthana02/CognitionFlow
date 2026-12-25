@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 import pandas as pd
 
-API_BASE = "http://127.0.0.1:8000"
+API_BASE = "https://cognitionflow-1.onrender.com"
 
 st.set_page_config(page_title="CognitionFlow — Agent Assist", layout="wide")
 
@@ -11,11 +11,11 @@ st.caption("AI-Powered Business Exception Detection, Policy Verification (RAG) &
 
 # Fetch live data safely
 try:
-    orders = requests.get(f"{API_BASE}/orders", timeout=5).json()
-    exceptions = requests.get(f"{API_BASE}/exceptions", timeout=5).json()
-    logs = requests.get(f"{API_BASE}/audit-logs", timeout=5).json()
+    orders = requests.get(f"{API_BASE}/orders", timeout=30).json()
+    exceptions = requests.get(f"{API_BASE}/exceptions", timeout=30).json()
+    logs = requests.get(f"{API_BASE}/audit-logs", timeout=30).json()
 except Exception:
-    st.error("FastAPI backend (port 8000) run avvatledu. Terminal lo `uvicorn main:app --reload` check cheyi.")
+    st.error("Backend server (Render) wake up avtundi or reachable ledu. 30 seconds aagi page refresh cheyi.")
     st.stop()
 
 # KPI Metrics Bar
@@ -33,7 +33,7 @@ st.divider()
 
 # Action Bar
 if st.button("Detect New Exceptions", type="primary"):
-    res = requests.post(f"{API_BASE}/exceptions/detect", timeout=10).json()
+    res = requests.post(f"{API_BASE}/exceptions/detect", timeout=60).json()
     st.success(res.get("message", "Scan complete!"))
     st.rerun()
 
@@ -60,10 +60,10 @@ with tab1:
                 with c2:
                     if exc["status"] == "PENDING":
                         if st.button("Approve", key=f"app_{exc['id']}", type="primary"):
-                            requests.post(f"{API_BASE}/exceptions/{exc['id']}/approve", timeout=5)
+                            requests.post(f"{API_BASE}/exceptions/{exc['id']}/approve", timeout=30)
                             st.rerun()
                         if st.button("Reject", key=f"rej_{exc['id']}"):
-                            requests.post(f"{API_BASE}/exceptions/{exc['id']}/reject", timeout=5)
+                            requests.post(f"{API_BASE}/exceptions/{exc['id']}/reject", timeout=30)
                             st.rerun()
 
 with tab2:
@@ -79,7 +79,7 @@ with tab2:
                 "product_name": prod,
                 "payment_status": pay,
                 "order_status": "PROCESSING"
-            }, timeout=5)
+            }, timeout=30)
             if res.status_code == 200:
                 st.success(f"Order #{res.json()['order_id']} created! Ippudu 'Detect New Exceptions' click cheyi.")
                 st.rerun()

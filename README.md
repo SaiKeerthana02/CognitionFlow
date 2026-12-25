@@ -50,3 +50,5 @@ streamlit run ui/app.py
 ## Connect With Me
 * **GitHub:** [SaiKeerthana02](https://github.com/SaiKeerthana02)
 * **Author:** Sai Keerthana Yarraguntla
+* **Email:** saikeerthanayarraguntla@gmail.com
+* **LinkedIn**:https://www.linkedin.com/in/sai-keerthanayarraguntla

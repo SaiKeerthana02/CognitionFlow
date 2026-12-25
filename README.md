@@ -13,9 +13,20 @@ An AI-powered Business Exception Detection and Resolution system built with **Fa
 - **AI / RAG:** FAISS (`faiss-cpu`), Google Gemini API (`google-generativeai`), NumPy
 - **Frontend:** Streamlit, Pandas, Requests
 
+## Screenshots
+
+### Agent Assist Dashboard
+![CognitionFlow Dashboard](assets/dashboard.png)
+
+### Audit Trail Logs
+![Audit Trail](assets/audit_trail.png)
+
 ## Project Structure
 ```text
 CognitionFlow/
+├── assets/
+│   ├── dashboard.png
+│   └── audit_trail.png
 ├── backend/
 │   ├── main.py          # FastAPI endpoints (orders, exceptions, audit logs)
 │   ├── database.py      # SQLite connection and schema setup
@@ -25,3 +36,32 @@ CognitionFlow/
 ├── ui/
 │   └── app.py           # Streamlit Agent Assist dashboard
 └── .gitignore
+```
+
+## How to Run Locally
+
+### 1. Start the FastAPI Backend
+```powershell
+cd backend
+$env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+uvicorn main:app --reload
+```
+API runs at `[http://127.0.0.1:8000](http://127.0.0.1:8000)` (Swagger docs at `/docs`).
+
+### 2. Start the Streamlit Frontend
+Open a second terminal:
+```powershell
+cd ui
+streamlit run app.py
+```
+Dashboard opens at `http://localhost:8501`.
+
+---
+
+## Author & Connect with Me
+**Sai Keerthana Yarraguntla**  
+B.Tech Information Technology (2026) | Python & AI Developer  
+
+- **GitHub:** [github.com/SaiKeerthana02](https://github.com/SaiKeerthana02)
+- **LinkedIn:** [linkedin.com/in/Sai Keerthana Yarraguntla](https://www.linkedin.com/in/sai-keerthanayarraguntla)
+- **Email:** saikeerthanayarraguntla@gmail.com

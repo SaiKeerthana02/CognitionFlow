@@ -1,0 +1,8 @@
+OUT_OF_STOCK Policy:
+If an order is paid and inventory is 0:
+1. Offer the customer a choice between an immediate 100% refund or a 5-day priority backorder.
+2. Provide a 10% discount coupon on their next order as goodwill compensation.
+3. Require Manager Approval before issuing any refund above Rs. 10,000.
+
+DELAYED_DELIVERY Policy:
+If delivery is delayed by more than 48 hours, apologize proactively and waive shipping fees.

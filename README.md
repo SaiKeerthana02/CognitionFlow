@@ -1,60 +1,52 @@
 # CognitionFlow: Cognitive Process Automation
 
-An AI-powered Business Exception Detection and Resolution system built with **FastAPI**, **SQLite**, **FAISS (RAG)**, **Google Gemini API**, and **Streamlit**.
+An AI-powered retail Business Process Management (BPM) tool that automates exception detection, verifies internal company policies using Retrieval-Augmented Generation (RAG), and provides a human-in-the-loop approval dashboard with full audit trails.
 
-## Key Features
-- **Automated Exception Detection:** Scans relational order and inventory data to identify paid out-of-stock orders.
-- **RAG Policy Engine:** Uses FAISS vector search (`models/gemini-embedding-001`) to retrieve relevant clauses from `data/company_policy.txt`.
-- **AI Recommendations:** Generates policy-grounded resolution suggestions via `models/gemini-3.5-flash-lite` with safe fallback handling.
-- **Agent Assist Dashboard:** Streamlit UI with KPI metrics, a live order simulator, human-in-the-loop Approve/Reject workflows, and timestamped audit logging.
-
-## Tech Stack
-- **Backend:** Python, FastAPI, SQLite, Uvicorn
-- **AI / RAG:** FAISS (`faiss-cpu`), Google Gemini API (`google-generativeai`), NumPy
-- **Frontend:** Streamlit, Pandas, Requests
-
-
-## Project Structure
-```text
-CognitionFlow/
-├── assets/
-│   ├── dashboard.png
-│   └── audit_trail.png
-├── backend/
-│   ├── main.py          # FastAPI endpoints (orders, exceptions, audit logs)
-│   ├── database.py      # SQLite connection and schema setup
-│   └── rag_policy.py    # FAISS vector search & Gemini RAG pipeline
-├── data/
-│   └── company_policy.txt
-├── ui/
-│   └── app.py           # Streamlit Agent Assist dashboard
-└── .gitignore
-```
-
-## How to Run Locally
-
-### 1. Start the FastAPI Backend
-```powershell
-cd backend
-$env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
-uvicorn main:app --reload
-```
-API runs at `[http://127.0.0.1:8000](http://127.0.0.1:8000)` (Swagger docs at `/docs`).
-
-### 2. Start the Streamlit Frontend
-Open a second terminal:
-```powershell
-cd ui
-streamlit run app.py
-```
-Dashboard opens at `http://localhost:8501`.
+**Live Demo:** [Launch CognitionFlow App](https://cognitionflow-hp4e25fwwxtz9ggfq9rznd.streamlit.app)  
+**Backend API:** [FastAPI on Render](https://cognitionflow-1.onrender.com)
 
 ---
 
-## Author & Connect with Me
-**Sai Keerthana Yarraguntla**  
-B.Tech Information Technology (2026) | Python & AI Developer  
+## Key Features
+* **Automated Exception Detection:** Scans incoming orders and flags business exceptions (e.g., `OUT_OF_STOCK`).
+* **AI Policy Verification (RAG):** Uses FAISS vector search and the Google Gemini API to retrieve internal policies and generate actionable resolution recommendations.
+* **Human-in-the-Loop Workflow:** Enables agents to `Approve` or `Reject` AI-recommended actions directly from the dashboard.
+* **Order Simulator & Audit Trail:** Includes a built-in test order creator and logs all actions in SQLite for full traceability.
 
-- **GitHub:** [github.com/SaiKeerthana02](https://github.com/SaiKeerthana02)
-- **LinkedIn:** [linkedin.com/in/Sai Keerthana Yarraguntla](https://www.linkedin.com/in/sai-keerthanayarraguntla)
-- **Email:** saikeerthanayarraguntla@gmail.com
+## Tech Stack
+* **Backend:** Python, FastAPI, Uvicorn, SQLite
+* **AI / RAG Pipeline:** Google Gemini API, FAISS Vector Search
+* **Frontend:** Streamlit, Pandas, Requests
+* **Deployment:** Render (Backend API) + Streamlit Community Cloud (Frontend UI)
+
+## Architecture
+`User` → **Streamlit Dashboard** (`ui/app.py`) → **FastAPI Backend** (`backend/main.py`) → **SQLite DB + FAISS RAG + Gemini API**
+
+## Running Locally
+1. Clone the repository:
+```bash
+git clone [https://github.com/SaiKeerthana02/CognitionFlow.git](https://github.com/SaiKeerthana02/CognitionFlow.git)
+cd CognitionFlow
+```
+2. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+3. Set your Gemini API key:
+```bash
+export GEMINI_API_KEY="your_api_key_here"
+```
+4. Start the FastAPI backend:
+```bash
+cd backend && uvicorn main:app --reload
+```
+5. In a new terminal, start the Streamlit frontend:
+```bash
+streamlit run ui/app.py
+```
+
+---
+
+## Connect With Me
+* **GitHub:** [SaiKeerthana02](https://github.com/SaiKeerthana02)
+* **Author:** Sai Keerthana Yarraguntla
